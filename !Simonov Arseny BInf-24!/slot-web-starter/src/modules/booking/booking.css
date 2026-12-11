@@ -1,0 +1,28 @@
+.booking-panel { padding: 20px; background: #fff; border-radius: 8px; }
+.booking-subtitle { font-weight: 600; color: #333; margin-bottom: 15px; }
+.text-muted { color: #888; margin-bottom: 15px; }
+.booking-error { color: red; margin-bottom: 15px; font-weight: bold; }
+
+.slots-grid { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.slot-btn {
+  padding: 10px 15px; border: 1px solid #ccc; background: #f9f9f9;
+  border-radius: 4px; cursor: pointer; font-size: 14px;
+}
+.slot-btn:hover { background: #eef; }
+.slot-btn.selected { background: #2563eb; color: white; border-color: #2563eb; }
+
+.booking-form { display: flex; gap: 10px; align-items: center; }
+.booking-form input {
+  padding: 10px; border: 1px solid #ccc; border-radius: 4px; flex-grow: 1;
+}
+.btn-primary {
+  background: #2563eb; color: white; border: none; padding: 10px 20px;
+  border-radius: 4px; cursor: pointer; font-weight: 600;
+}
+.btn-primary:disabled { background: #93c5fd; cursor: not-allowed; }
+.btn-cancel {
+  background: #ef4444; color: white; border: none; padding: 10px 20px;
+  border-radius: 4px; cursor: pointer; font-weight: 600; margin-top: 10px;
+}
+.booking-success { padding: 20px; background: #dcfce7; border-radius: 8px; border: 1px solid #86efac; }
+.booking-cancelled { padding: 20px; background: #fee2e2; border-radius: 8px; border: 1px solid #fca5a5; }
