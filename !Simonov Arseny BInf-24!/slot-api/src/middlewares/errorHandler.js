@@ -1,6 +1,6 @@
 // перехватывает все ошибки из контроллеров и формирует правильный JSON-ответ со статусом
 
-import { NotFoundError, ValidationError } from "../errors/errors.js";
+import { NotFoundError, ValidationError, ConflictError } from "../errors/errors.js";
 
 // Четыре аргумента - так Express понимает, что это обработчик ошибок
 export function errorHandler(err, req, res, next) {
@@ -10,6 +10,11 @@ export function errorHandler(err, req, res, next) {
 
   if (err instanceof ValidationError) {
     return res.status(400).json({ message: err.message });
+  }
+
+// Новая для гонки
+  if (err instanceof ConflictError) {
+    return res.status(409).json({ message: err.message });
   }
 
   console.error(err);

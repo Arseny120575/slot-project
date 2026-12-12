@@ -2,6 +2,8 @@ const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replac
 
 export async function getJson(path, signal) {
   const response = await fetch(`${API_URL}${path}`, { signal });
+
+  //универсальный кроме ошибок на 2...
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
     const error = new Error(body.message || `Ошибка HTTP ${response.status}`);

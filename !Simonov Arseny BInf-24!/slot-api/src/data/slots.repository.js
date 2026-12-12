@@ -12,7 +12,7 @@ export async function findAvailableByMasterId(masterId) {
       s.ends_at AS "endsAt"
     FROM time_slots s
     WHERE s.master_id = $1
-      AND s.starts_at > NOW()
+      AND (s.starts_at AT TIME ZONE 'Europe/Moscow')::date = (NOW() AT TIME ZONE 'Europe/Moscow')::date + 1
       AND NOT EXISTS (
         SELECT 1 FROM bookings b 
         WHERE b.slot_id = s.id AND b.status = 'CONFIRMED'

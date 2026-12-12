@@ -5,7 +5,7 @@ import * as slotsRepository from '../data/slots.repository.js';
 import * as organizationsService from './organizations.service.js';
 import * as servicesService from './services.service.js';
 import * as mastersService from './masters.service.js';
-import { ValidationError, NotFoundError } from '../errors/errors.js'; 
+import { ValidationError, NotFoundError, ConflictError} from '../errors/errors.js'; 
 
 // Раздел 15.3: Функция проверки совместимости
 async function validateSelection(orgId, serviceId, masterId) {
@@ -56,21 +56,30 @@ export async function createBooking(data) {
     throw new ValidationError('Время записи уже наступило');
   }
 
-  // Проверка на наличие активной записи
+  // 1.1 ПЕРВАЯ Проверка на наличие активной записи - ошибка ValidationError
   const existingBooking = await bookingsRepository.findConfirmedBySlotId(slotId);
   if (existingBooking) {
     throw new ValidationError('Временной интервал уже занят');
   }
 
-  // Все проверки пройдены. Создать запись.
-  return bookingsRepository.create({
-    orgId,
-    serviceId,
-    masterId,
-    slotId,
-    clientName: clientName.trim(),
-    status: 'CONFIRMED'
-  });
+  // 1.2 защита от гонки - ошибка ConflictError
+  try {
+    return await bookingsRepository.create({
+      orgId, 
+      serviceId, 
+      masterId, 
+      slotId, 
+      clientName: clientName.trim(), 
+      status: 'CONFIRMED'
+    });
+  } catch (error) {
+    
+    if (error.code === '23505') {
+      throw new ConflictError('Временной интервал уже занят (╯°□°）╯');
+    }
+
+    throw error;
+  }
 }
 
 // Отмена записи
