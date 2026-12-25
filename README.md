@@ -8,3 +8,8 @@
 
 
 В Slot-api скрипт запустить: "node scripts/gen-hashes.mjs" - берёт 4 пользователя. Хэширует каждый пароль. Выводит Sql-запросы update в консоль для ручного выполнения в бд.
+
+
+
+<img width="1096" height="887" alt="image" src="https://github.com/user-attachments/assets/e96ec92c-88fa-4af8-89a7-9223c944bff5" />
+
