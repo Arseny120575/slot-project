@@ -3,4 +3,8 @@
 Запись <img width="1176" height="1245" alt="скрин 3" src="https://github.com/user-attachments/assets/2d4a6c0b-9201-4244-80e8-d8d26df18cb9" />
 Где посмотреть все записи <img width="1233" height="1280" alt="скрин 4" src="https://github.com/user-attachments/assets/7e3ff10b-7bbe-4e54-a2e1-85e9492b685e" />
 Показ, что временной слот занят <img width="1160" height="1257" alt="скрин 5" src="https://github.com/user-attachments/assets/ebcef2b5-d2d1-48cb-8a28-b8b4f8fcb0ee" />
-Пароли <img width="531" height="227" alt="image" src="https://github.com/user-attachments/assets/cb7e2aed-5858-490d-8eb0-12c1c7cb89e4" />
+Пароли   <img width="531" height="227" alt="image" src="https://github.com/user-attachments/assets/cb7e2aed-5858-490d-8eb0-12c1c7cb89e4" />
+
+
+
+В Slot-api скрипт запустить: "node scripts/gen-hashes.mjs" - берёт 4 пользователя. Хэширует каждый пароль. Выводит Sql-запросы update в консоль для ручного выполнения в бд.
